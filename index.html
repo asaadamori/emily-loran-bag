@@ -742,11 +742,11 @@ const later = {}, fetched = name => later[name] ??= again(() => fetch(name+(touc
 async function picture(name, space = '', mips = true) {      // a large picture goes to the graphics card in strips, one in each frame, so nothing stutters
   const b = await fetched(name); delete later[name]; let i; try { i = await createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) } catch { i = new Image(); i.src = URL.createObjectURL(b); await i.decode(); URL.revokeObjectURL(i.src) }
   const w = i.width, h = i.height, t = new THREE.Texture({ width: w, height: h }); Object.assign(t, { name, flipY: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: mips ? an : 1, colorSpace: space, generateMipmaps: mips, minFilter: mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter }); t.source.dataReady = false; t.needsUpdate = true; renderer.initTexture(t);
-  const id = renderer.properties.get(t).__webglTexture, step = Math.ceil(1.05e6/w); for (let y = 0; y < h; y += step) {
+  const id = renderer.properties.get(t).__webglTexture, step = Math.ceil(1.05e6/w), test = !navigator.userAgentData; if (test) for (let k = 0; k < 9 && gl.getError(); k++); for (let y = 0; y < h; y += step) {
     await frames(); renderer.state.activeTexture(gl.TEXTURE0); renderer.state.bindTexture(gl.TEXTURE_2D, id); for (const [k, v] of [['FLIP_Y_WEBGL', false], ['PREMULTIPLY_ALPHA_WEBGL', false], ['ALIGNMENT', 4], ['COLORSPACE_CONVERSION_WEBGL', gl.NONE], ['SKIP_ROWS', y]]) gl.pixelStorei(gl['UNPACK_'+k], v);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, w, Math.min(step, h-y), gl.RGBA, gl.UNSIGNED_BYTE, i); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
   }
-  if (mips) { await frames(); renderer.state.bindTexture(gl.TEXTURE_2D, id); gl.generateMipmap(gl.TEXTURE_2D) } i.close?.(); return t;
+  if (mips) { await frames(); renderer.state.bindTexture(gl.TEXTURE_2D, id); gl.generateMipmap(gl.TEXTURE_2D) } i.close?.(); if (test && gl.getError()) { t.dispose(); throw Error('picture '+name) } return t;
 }
 async function sharper() {
   for (const [part, x, y, col, ...more] of [['front', 'front_nor_x', 'front_nor_y', 'front_col', 'front_rgh', 'front_ao'], ['leopard', 'bind_nor_x', 'bind_nor_y', 'bind_col']]) {
