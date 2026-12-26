@@ -18,7 +18,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js">
 <link rel="preload" as="image" href="leo.webp" crossorigin fetchpriority="low"><link rel="preload" as="image" href="areas.webp" crossorigin fetchpriority="low"><link rel="preload" as="image" href="floor1.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeai3dAw.woff2" crossorigin media="(min-width:861px)"><link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaiPdA4M5.woff2" crossorigin media="(min-width:861px)">
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeai3dAw.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaiPdA4M5.woff2" crossorigin media="(min-width:861px)">
 <style>
 @font-face{font-family:Alexandria;font-weight:200 800;font-display:swap;src:url(https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:Alexandria;font-weight:200 800;font-display:swap;src:url(https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaiPdA4M5.woff2) format('woff2');unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C4,U+2113}
@@ -270,7 +270,7 @@ footer{font-size:14px;line-height:1.6;grid-column:1/-1}
     put(e, tall ? cx-w/2 : cx-w-stage*.012, line+w*(tall ? -.216 : .083), w, h); put(l, tall ? cx-w/2 : cx+stage*.012, line+w*.083, w, h); put(img, cx-.25*k, cy-.21*k, .5*k, .42*k); box.style.background = `radial-gradient(circle at ${cx}px ${cy}px, ${glow.map(([r, c]) => c+' '+r*H+'px')})`; document.getElementById('load').style.top = y1-24+'px';
   };
   place(); addEventListener('resize', place); document.fonts?.ready.then(place);
-  const most = ms => new Promise(r => setTimeout(r, ms)), font = w => document.fonts?.load(w+' 20px Alexandria', 'ه');
+  const most = ms => new Promise(r => setTimeout(r, ms)), font = w => document.fonts?.load(w+' 20px Alexandria', 'ه 1');
   const words = Promise.race([Promise.all([font(600), font(400)]), most(700)]).catch(() => {}).then(() => { place(); root.classList.remove('wait') });      // the words wait for their font, but not for long
   window.seen = Promise.all([words, Promise.race([img.decode(), most(1500)]).catch(() => {}).then(() => root.classList.add('shown'))]);
 })();
