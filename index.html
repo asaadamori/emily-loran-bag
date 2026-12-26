@@ -10,13 +10,13 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' rx='220' fill='%23e9b9ba'/%3E%3Cpath transform='translate%28172 846%29' fill='%232e1714' d='M630 -204L617 0L42 0L42 -35C52 -35 65 -37 81 -39C97 -41 108 -43 113 -45C123 -50 130 -57 134 -64C139 -72 141 -82 141 -94L141 -592C141 -603 139 -612 135 -621C132 -629 124 -636 113 -641C104 -645 92 -649 77 -652C63 -656 51 -658 42 -658L42 -693L578 -693L578 -526L542 -526C535 -551 521 -577 499 -605C478 -633 457 -648 438 -650C427 -652 415 -653 401 -653C387 -654 371 -654 354 -654L245 -654L245 -379L323 -379C348 -379 366 -381 378 -386C389 -391 399 -399 408 -410C415 -419 422 -432 426 -448C432 -463 435 -478 436 -492L473 -492L473 -221L436 -221C435 -236 432 -253 426 -270C420 -288 414 -300 408 -308C398 -321 387 -329 374 -333C361 -337 344 -339 323 -339L245 -339L245 -131C245 -110 246 -94 249 -82C252 -70 258 -61 266 -55C275 -48 286 -44 301 -43C315 -41 336 -40 363 -40C374 -40 388 -40 406 -40C423 -40 438 -41 450 -42C463 -43 475 -46 488 -49C502 -52 511 -57 517 -63C532 -79 547 -102 564 -134C580 -166 591 -189 595 -204Z'/%3E%3C/svg%3E">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script>document.documentElement.classList.add('wait'); window.file = fetch(typeof DecompressionStream === 'undefined' ? 'first-raw.glb' : 'first.glb').then(r => { if (!r.ok) throw Error('HTTP '+r.status); return r }); window.file.catch(() => {})</script>
+<script>document.documentElement.classList.add('wait'); window.file = fetch(typeof DecompressionStream === 'undefined' ? 'first-raw.glb' : 'first.glb', { priority: 'low' }).then(r => { if (!r.ok) throw Error('HTTP '+r.status); return r }); window.file.catch(() => {})</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js">
-<link rel="preload" as="image" href="leo.webp" crossorigin><link rel="preload" as="image" href="areas.webp" crossorigin><link rel="preload" as="image" href="floor1.webp" crossorigin>
+<link rel="preload" as="image" href="leo.webp" crossorigin fetchpriority="low"><link rel="preload" as="image" href="areas.webp" crossorigin fetchpriority="low"><link rel="preload" as="image" href="floor1.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeai3dAw.woff2" crossorigin media="(min-width:861px)"><link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaiPdA4M5.woff2" crossorigin media="(min-width:861px)">
 <style>
@@ -90,6 +90,7 @@ header .buy{min-height:44px;padding:0 22px;font-size:16px}
 /* the first instant: a picture of the bag and the big name stand exactly where the 3D ones appear a moment later */
 #first{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#cca2a2}
 #first svg,#first img{position:absolute;max-width:none;fill:currentColor}
+#first img{opacity:0;transition:opacity .25s}.shown #first img{opacity:1}
 #hero .text{position:relative;transition:opacity .3s}
 .wait :is(#hero .text,header){opacity:0}
 .lit:not(.still) #first{background:none!important}.lit:not(.still) #first svg{visibility:hidden}
@@ -182,7 +183,7 @@ footer{font-size:14px;line-height:1.6;grid-column:1/-1}
 </header>
 <main>
 <section id="hero" data-g="1" style="--hold:35"><div class="pin">
-  <div id="first" aria-hidden="true"><svg viewBox="-19.44 -791.67 2844.44 1027.78"><use href="#mark-e"/></svg><svg viewBox="-19.44 -791.67 2844.44 1027.78"><use href="#mark-l" x="-3010"/></svg><picture><source media="(max-width:860px),(max-aspect-ratio:1/1)" srcset="hero2.webp"><img src="hero.webp" alt="" fetchpriority="high"></picture></div>
+  <div id="first" aria-hidden="true"><svg viewBox="-19.44 -791.67 2844.44 1027.78"><use href="#mark-e"/></svg><svg viewBox="-19.44 -791.67 2844.44 1027.78"><use href="#mark-l" x="-3010"/></svg><picture><source media="(max-width:860px),(max-aspect-ratio:1/1)" srcset="hero2.webp"><img src="hero.webp" alt="" fetchpriority="high" decoding="sync"></picture></div>
   <div class="text"><h1><span class="bej ekru">هادئة. <span class="n">إلا عند الحواف.</span></span><span class="siyah">هادئة. <span class="n">إلا بين الخطوط.</span></span><span class="tas">هادئة. <span class="n">حتى عند الحواف.</span></span></h1></div>
   <div class="text">
     <p><span class="bej ekru">حقيبة يد بخطوط عمودية مستقيمة، تحرسها نقشة النمر من كل زاوية.</span><span class="siyah">حقيبة يد بخطوط عمودية مستقيمة، ونمر يختبئ في منتصفها.</span><span class="tas">حقيبة يد بخطوط عمودية مستقيمة، تحيط بها حافة بلون الأرض.</span></p>
@@ -269,7 +270,9 @@ footer{font-size:14px;line-height:1.6;grid-column:1/-1}
     put(e, tall ? cx-w/2 : cx-w-stage*.012, line+w*(tall ? -.216 : .083), w, h); put(l, tall ? cx-w/2 : cx+stage*.012, line+w*.083, w, h); put(img, cx-.25*k, cy-.21*k, .5*k, .42*k); box.style.background = `radial-gradient(circle at ${cx}px ${cy}px, ${glow.map(([r, c]) => c+' '+r*H+'px')})`; document.getElementById('load').style.top = y1-24+'px';
   };
   place(); addEventListener('resize', place); document.fonts?.ready.then(place);
-  const go = () => { place(); root.classList.remove('wait') }, load = w => document.fonts.load(w+' 20px Alexandria', 'ه'); setTimeout(go, 700); document.fonts ? Promise.all([load(600), load(400)]).then(go, go) : go();      // the words of the first screen wait for their font, but not for long
+  const most = ms => new Promise(r => setTimeout(r, ms)), font = w => document.fonts?.load(w+' 20px Alexandria', 'ه');
+  const words = Promise.race([Promise.all([font(600), font(400)]), most(700)]).catch(() => {}).then(() => { place(); root.classList.remove('wait') });      // the words wait for their font, but not for long
+  window.seen = Promise.all([words, Promise.race([img.decode(), most(1500)]).catch(() => {}).then(() => root.classList.add('shown'))]);
 })();
 // if 3D is not possible, the page stays a page with a picture
 document.getElementById('load').hidden = false;
@@ -282,7 +285,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // the words and the ground are on the screen before the work starts
+await window.seen; await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // the words and the ground are on the screen before the work starts
 const $ = id => document.getElementById(id), root = document.documentElement, canvas = $('stage'), PI = Math.PI;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, tallQ = matchMedia('(max-width:860px),(max-aspect-ratio:1/1)');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a+(b-a)*k, smooth = (a, b, x) => { x = clamp((x-a)/(b-a)); return x*x*(3-2*x) }, ease = x => { x = clamp(x); return x*x*x*(x*(6*x-15)+10) }, out = x => 1-(1-clamp(x))**3;
